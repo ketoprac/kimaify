@@ -195,14 +195,16 @@ export function CreateTimesheetModal({ open, date: selectedDate, initialPreset, 
     resetRows(selectedDate);
   };
 
+  // Single close path so every way of dismissing (Esc, overlay, X, Cancel,
+  // Done) resets the form. Calling the `onOpenChange` prop directly would skip
+  // reset() and leave the modal stuck on the result step on next open.
+  const handleOpenChange = (o: boolean) => {
+    onOpenChange(o);
+    if (!o) reset();
+  };
+
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(o) => {
-        onOpenChange(o);
-        if (!o) reset();
-      }}
-    >
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Create Timesheets</DialogTitle>
@@ -338,7 +340,7 @@ export function CreateTimesheetModal({ open, date: selectedDate, initialPreset, 
             )}
 
             <div className="flex justify-end gap-2 pt-2">
-              <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={submitting}>
+              <Button variant="ghost" onClick={() => handleOpenChange(false)} disabled={submitting}>
                 Cancel
               </Button>
               <Button onClick={goPreview} disabled={submitting || rows.length === 0}>
@@ -427,7 +429,7 @@ export function CreateTimesheetModal({ open, date: selectedDate, initialPreset, 
           <div className="space-y-4">
             <SubmissionResult rows={rows} />
             <div className="flex justify-end">
-              <Button onClick={() => onOpenChange(false)}>Done</Button>
+              <Button onClick={() => handleOpenChange(false)}>Done</Button>
             </div>
           </div>
         )}
