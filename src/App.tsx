@@ -7,6 +7,7 @@ import { Layout } from './components/Layout';
 import { LoginPage } from './pages/LoginPage';
 import { HomePage } from './pages/HomePage';
 import { Analytics } from '@vercel/analytics/react';
+import { PwaUpdatePrompt } from './components/PwaUpdatePrompt';
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
         </SettingsProvider>
       </AuthProvider>
       <Toaster position="top-center" />
+      <PwaUpdatePrompt />
       <Analytics />
     </BrowserRouter>
   );
