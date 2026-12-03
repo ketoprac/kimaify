@@ -106,7 +106,7 @@ export function EditTimesheetModal({ timesheet, onOpenChange, lookups, onSubmitt
 
   return (
     <Dialog open={!!timesheet} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-2xl max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Edit Timesheet</DialogTitle>
           <DialogDescription>

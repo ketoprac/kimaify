@@ -82,7 +82,7 @@ export function Layout() {
               Kimaify
             </Link>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 sm:gap-4">
             {user && (
               <div className="hidden sm:flex items-center gap-2">
                 <span className="flex items-center justify-center w-7 h-7 rounded-full bg-brand-green-dark text-white text-sm font-medium">
@@ -116,10 +116,11 @@ export function Layout() {
               onClick={logout}
               variant="ghost"
               size="sm"
-              className="gap-1.5"
+              className="gap-1.5 px-2 sm:px-4"
+              aria-label="Logout"
             >
               <LogOut className="w-4 h-4" />
-              Logout
+              <span className="hidden sm:inline">Logout</span>
             </Button>
           </div>
         </div>
@@ -150,6 +151,7 @@ export function Layout() {
         {/* Mobile drawer */}
         <Dialog open={drawerOpen} onOpenChange={setDrawerOpen}>
           <DialogContent
+            sheet={false}
             id="sidebar-drawer"
             aria-label="Sidebar navigation"
             className="p-0 gap-0 w-[85vw] max-w-[320px] h-[100dvh] left-0 top-0 translate-x-0 translate-y-0 rounded-none border-r overflow-y-auto data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left"

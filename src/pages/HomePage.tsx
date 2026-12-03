@@ -197,15 +197,15 @@ export function HomePage() {
 
   return (
     <div className="space-y-4">
-      <div className="sticky top-14 z-10 -mx-4 px-4 py-2 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="sticky top-14 z-10 -mx-4 px-4 py-2 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2 min-w-0">
           <Button
             onClick={view === 'day' ? prevDay : view === 'week' ? prevWeek : prevMonth}
             variant="ghost" size="icon" className="h-8 w-8"
           >
             <ArrowLeft className="w-4 h-4" />
           </Button>
-          <h2 className="text-lg font-semibold min-w-[200px] text-center">
+          <h2 className="flex-1 sm:flex-none text-base sm:text-lg font-semibold sm:min-w-[200px] text-center truncate">
             {view === 'day' ? displayDate : view === 'week' ? displayWeek : displayMonth}
           </h2>
           <Button
@@ -215,12 +215,12 @@ export function HomePage() {
             <ArrowRight className="w-4 h-4" />
           </Button>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex items-center rounded-md border p-0.5 gap-0.5">
             <Button
               variant="ghost"
               size="sm"
-              className={cn('h-7 gap-1.5 rounded-sm', view === 'day' ? 'bg-foreground text-background hover:bg-foreground/90' : 'text-muted-foreground')}
+              className={cn('h-7 gap-1.5 rounded-sm px-2.5 sm:px-4', view === 'day' ? 'bg-foreground text-background hover:bg-foreground/90' : 'text-muted-foreground')}
               onClick={() => setView('day')}
             >
               <List className="w-3.5 h-3.5" />
@@ -229,7 +229,7 @@ export function HomePage() {
             <Button
               variant="ghost"
               size="sm"
-              className={cn('h-7 gap-1.5 rounded-sm', view === 'week' ? 'bg-foreground text-background hover:bg-foreground/90' : 'text-muted-foreground')}
+              className={cn('h-7 gap-1.5 rounded-sm px-2.5 sm:px-4', view === 'week' ? 'bg-foreground text-background hover:bg-foreground/90' : 'text-muted-foreground')}
               onClick={() => setView('week')}
             >
               <CalendarRange className="w-3.5 h-3.5" />
@@ -238,7 +238,7 @@ export function HomePage() {
             <Button
               variant="ghost"
               size="sm"
-              className={cn('h-7 gap-1.5 rounded-sm', view === 'month' ? 'bg-foreground text-background hover:bg-foreground/90' : 'text-muted-foreground')}
+              className={cn('h-7 gap-1.5 rounded-sm px-2.5 sm:px-4', view === 'month' ? 'bg-foreground text-background hover:bg-foreground/90' : 'text-muted-foreground')}
               onClick={() => setView('month')}
             >
               <CalendarDays className="w-3.5 h-3.5" />
@@ -247,7 +247,8 @@ export function HomePage() {
           </div>
           <Button size="sm" className="gap-1.5" onClick={() => { setInitialPreset(null); setCreateOpen(true); }}>
             <Plus className="w-4 h-4" />
-            Add Activity
+            <span className="sm:hidden">Add</span>
+            <span className="hidden sm:inline">Add Activity</span>
             <kbd className="hidden sm:inline-flex items-center justify-center h-4 px-1 rounded border border-current/30 text-[10px] font-mono opacity-60 ml-0.5">N</kbd>
           </Button>
         </div>

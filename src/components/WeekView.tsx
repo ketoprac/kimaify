@@ -50,6 +50,8 @@ export function WeekView({ allTimesheets, date, lookups, onSelectDay, onEdit }: 
 
   return (
     <div className="border rounded-lg overflow-hidden">
+      <div className="overflow-x-auto">
+      <div className="min-w-[560px]">
       <div className="grid grid-cols-7 border-b bg-muted/30">
         {weekDays.map((day) => {
           const key = format(day, 'yyyy-MM-dd');
@@ -131,6 +133,8 @@ export function WeekView({ allTimesheets, date, lookups, onSelectDay, onEdit }: 
             </div>
           );
         })}
+      </div>
+      </div>
       </div>
       {weekTotalSeconds > 0 && (
         <div className="border-t px-4 py-2 bg-muted/20 flex items-center justify-end gap-1 text-sm">

@@ -123,7 +123,7 @@ export function TagInput({ value, onChange }: Props) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search tags..."
-            className="w-full border-b border-hairline-soft px-3 py-2 text-sm outline-none rounded-t bg-background"
+            className="w-full border-b border-hairline-soft px-3 py-2 text-base sm:text-sm outline-none rounded-t bg-background"
             autoFocus
             onClick={(e) => e.stopPropagation()}
           />
